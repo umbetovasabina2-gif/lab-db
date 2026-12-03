@@ -1,0 +1,33 @@
+DROP TABLE IF EXISTS enrollments CASCADE;
+DROP TABLE IF EXISTS courses CASCADE;
+DROP TABLE IF EXISTS students CASCADE;
+DROP TABLE IF EXISTS teachers CASCADE;
+
+CREATE TABLE teachers (
+  id SERIAL PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE students (
+  id SERIAL PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  group_name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE courses (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  description TEXT,
+  hours INT NOT NULL CHECK (hours > 0),
+  teacher_id INT NOT NULL REFERENCES teachers(id)
+);
+
+CREATE TABLE enrollments (
+  student_id INT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  course_id INT NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  enrolled_at DATE NOT NULL DEFAULT CURRENT_DATE,
+  grade INT CHECK (grade BETWEEN 0 AND 100),
+  PRIMARY KEY (student_id, course_id)
+);
