@@ -1,6 +1,6 @@
 # Учебный центр
 
-mermaid
+```mermaid
 erDiagram
   TEACHERS ||--o{ COURSES : ведёт
   STUDENTS ||--o{ ENROLLMENTS : записан
@@ -29,6 +29,7 @@ erDiagram
     date enrolled_at
     int grade
   }
+```
 
 
 ## Третья нормальная форма
